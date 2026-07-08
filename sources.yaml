@@ -1,0 +1,85 @@
+# Source registry — the single source of truth for what gets ingested.
+#
+# Fields:
+#   fund           display name, also the dedup/health-tracking key
+#   type           web_pdf | rss | podcast | email
+#   kind           letter | podcast | article (what the items are)
+#   url            page to scrape (web_pdf) or feed URL (rss/podcast)
+#   link_selector  CSS selector for web_pdf links (default: a[href$='.pdf'])
+#   senders        email only: substrings matched against the From: header
+#   adapter        optional module in adapters/ for fund-specific logic
+#   enabled        set false to pause a source without deleting it
+#   verified       flip to true ONLY after manually confirming the source works
+#
+# NONE of the entries below have been verified yet. That verification pass —
+# open each URL, confirm the selector matches, subscribe the ingestion mailbox
+# to each mailing list — is the required first step before relying on this app.
+
+sources:
+  # --- web scraping (letters published as PDFs on fund sites) ---
+  - fund: Dynamo
+    type: web_pdf
+    kind: letter
+    url: https://www.dynamo.com.br/pt/cartas  # TODO verify URL + selector
+    verified: false
+
+  - fund: IP Capital Partners
+    type: web_pdf
+    kind: letter
+    url: https://ip-capitalpartners.com/relatorios/  # TODO verify URL + selector
+    verified: false
+
+  # --- email (funds that gate letters behind mailing lists) ---
+  # Subscribe the dedicated ingestion mailbox to each fund's list first,
+  # then confirm the sender domain below matches what actually arrives.
+  - fund: Verde Asset
+    type: email
+    kind: letter
+    senders: ["verdeasset.com.br"]
+    verified: false
+
+  - fund: Atmos Capital
+    type: email
+    kind: letter
+    senders: ["atmoscapital.com.br"]
+    verified: false
+
+  - fund: Absolute Investimentos
+    type: email
+    kind: letter
+    senders: ["absoluteinvest.com.br"]
+    verified: false
+
+  - fund: Kapitalo
+    type: email
+    kind: letter
+    senders: ["kapitalo.com.br"]
+    verified: false
+
+  - fund: Squadra Investimentos
+    type: email
+    kind: letter
+    senders: ["squadrainvest.com.br"]
+    verified: false
+
+  # --- podcasts (paste the real RSS feed URLs, then enable) ---
+  - fund: Outliers (XP)
+    type: podcast
+    kind: podcast
+    url: ""  # TODO paste RSS feed URL
+    enabled: false
+    verified: false
+
+  - fund: Market Makers
+    type: podcast
+    kind: podcast
+    url: ""  # TODO paste RSS feed URL
+    enabled: false
+    verified: false
+
+  - fund: Stock Pickers (InfoMoney)
+    type: podcast
+    kind: podcast
+    url: ""  # TODO paste RSS feed URL
+    enabled: false
+    verified: false
